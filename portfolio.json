@@ -81,8 +81,7 @@
         "videoUrl": "https://www.youtube.com/embed/9ZjRfOWu2ho",
         "thumbnail": "portfolio_images/unimed.jpg",
         "images": [
-            "portfolio_images/unimed.jpg",
-            "https://mir-s3-cdn-cf.behance.net/projects/max_808/6e20f7200327825.Y3JvcCwxMDA3LDc4OCwyNzksMA.jpg"
+            "portfolio_images/unimed.jpg"
         ]
     },
     {
@@ -125,11 +124,11 @@
         "images": [
             "portfolio_images/DesafioRioTibagi.jpg",
             "portfolio_images/tibagi.jpg",
-            "https://mir-s3-cdn-cf.behance.net/project_modules/1400/502c1b69896165.5b90ebe30c800.jpg",
-            "https://mir-s3-cdn-cf.behance.net/project_modules/1400/dead9b69896165.5b90ebe30df4d.jpg",
-            "https://mir-s3-cdn-cf.behance.net/project_modules/1400/88ab1b69896165.5b90ebe30d404.jpg",
-            "https://mir-s3-cdn-cf.behance.net/project_modules/1400/ee52ab69896165.5b90ebe30c211.jpg",
-            "https://mir-s3-cdn-cf.behance.net/project_modules/1400/1c99f669896165.5b90ebe30d9a0.jpg"
+            "portfolio_images/tibagi-3.jpg",
+            "portfolio_images/tibagi-4.jpg",
+            "portfolio_images/tibagi-5.jpg",
+            "portfolio_images/tibagi-6.jpg",
+            "portfolio_images/tibagi-7.jpg"
         ]
     }
 ]
