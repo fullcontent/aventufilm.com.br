@@ -131,6 +131,7 @@ $abs = function ($u) use ($site) { return preg_match('#^https?://#', $u) ? $u : 
                     <li><a href="#atuacoes" class="nav-link">Atuações</a></li>
                     <li><a href="#portfolio" class="nav-link">Portfolio</a></li>
                     <li><a href="#equipe" class="nav-link">Equipe</a></li>
+                    <li><a href="/historias-a-dois/" class="nav-link">Casamentos</a></li>
                 </ul>
             </nav>
             <a href="https://wa.me/554130125541?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20AventuFilm%20e%20gostaria%20de%20pedir%20um%20or%C3%A7amento." target="_blank" rel="noopener" class="btn header-cta" data-local="topo" aria-label="Fale conosco pelo WhatsApp">Fale conosco</a>
