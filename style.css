@@ -1066,3 +1066,24 @@ p {
     color: var(--text-primary);
     transform: translateY(-2px);
 }
+
+/* Link discreto para a página de casamentos (só para indexação) */
+.footer-quiet {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin-left: 0.6rem;
+    color: #333;
+    opacity: 0.35;
+    vertical-align: middle;
+}
+
+.footer-quiet svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.footer-quiet:hover {
+    opacity: 0.8;
+}

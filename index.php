@@ -18,7 +18,7 @@ $abs = function ($u) use ($site) { return preg_match('#^https?://#', $u) ? $u : 
     <meta name="description"
         content="Produtora audiovisual em Curitiba especializada em outdoor: documentários, branded content e vídeos corporativos feitos na montanha, na trilha e no rio.">
     <meta name="keywords"
-        content="produtora de vídeo em Curitiba, produtora audiovisual, documentário, branded content, vídeo institucional, vídeo corporativo, filme outdoor, montanhismo, expedição, filme de casamento, AventuFilm">
+        content="produtora de vídeo em Curitiba, produtora audiovisual, documentário, branded content, vídeo institucional, vídeo corporativo, filme outdoor, montanhismo, expedição, AventuFilm">
     <meta name="author" content="AventuFilm">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <link rel="canonical" href="https://aventufilm.com.br/">
@@ -111,7 +111,7 @@ $abs = function ($u) use ($site) { return preg_match('#^https?://#', $u) ? $u : 
 
         gtag('config', 'G-DMDJPM29SL');
     </script>
-    <link rel="stylesheet" href="style.css?v=8">
+    <link rel="stylesheet" href="style.css?v=9">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <!-- Mark Bone uses a sleek geometric sans-serif, let's use Inter or Roboto. Let's stick with Outfit or Inter -->
@@ -131,7 +131,6 @@ $abs = function ($u) use ($site) { return preg_match('#^https?://#', $u) ? $u : 
                     <li><a href="#atuacoes" class="nav-link">Atuações</a></li>
                     <li><a href="#portfolio" class="nav-link">Portfolio</a></li>
                     <li><a href="#equipe" class="nav-link">Equipe</a></li>
-                    <li><a href="/historias-a-dois/" class="nav-link">Casamentos</a></li>
                 </ul>
             </nav>
             <a href="https://wa.me/554130125541?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20AventuFilm%20e%20gostaria%20de%20pedir%20um%20or%C3%A7amento." target="_blank" rel="noopener" class="btn header-cta" data-local="topo" aria-label="Fale conosco pelo WhatsApp">Fale conosco</a>
@@ -326,7 +325,9 @@ $abs = function ($u) use ($site) { return preg_match('#^https?://#', $u) ? $u : 
                         <svg viewBox="0 0 24 24"><path fill="currentColor" d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.739-1.456L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.859-4.407 9.862-9.837.001-2.63-1.024-5.101-2.885-6.964-1.862-1.863-4.337-2.887-6.971-2.888-5.442 0-9.866 4.41-9.87 9.839-.001 1.764.475 3.487 1.378 5.02L2.013 21.13l5.06-1.328-.426-.648zm11.317-7.291c-.299-.149-1.769-.873-2.043-.973-.274-.1-.474-.149-.674.15-.2.299-.773.973-.948 1.172-.175.199-.349.224-.648.075-.3-.15-1.266-.466-2.41-1.484-.89-.793-1.49-1.773-1.665-2.072-.175-.299-.019-.461.13-.609.135-.133.3-.349.449-.523.149-.174.199-.299.299-.498.1-.2.05-.373-.025-.523-.075-.15-.674-1.624-.923-2.222-.242-.583-.489-.504-.674-.514-.174-.01-.373-.012-.573-.012-.2 0-.523.075-.797.373-.274.299-1.047 1.022-1.047 2.492 0 1.47 1.071 2.89 1.221 3.089.15.199 2.107 3.218 5.104 4.512.713.308 1.27.492 1.704.63.716.228 1.368.196 1.883.119.574-.085 1.769-.723 2.018-1.42.249-.696.249-1.295.174-1.42-.075-.125-.274-.199-.573-.349z"/></svg>
                     </a>
                 </div>
-                <p>&copy; 2026 Aventufilm. Todos os direitos reservados.</p>
+                <p>&copy; 2026 Aventufilm. Todos os direitos reservados.
+                    <a href="/historias-a-dois/" class="footer-quiet" aria-label="Histórias a dois: filmes de casamento em Curitiba" title="Histórias a dois"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></a>
+                </p>
             </div>
         </div>
     </footer>
