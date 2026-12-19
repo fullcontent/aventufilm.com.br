@@ -1,18 +1,26 @@
+<?php
+// Dados do portfólio, lidos uma vez: servem ao HTML rastreável, ao JSON-LD e ao JavaScript
+$portfolio_json = @file_get_contents(__DIR__ . '/portfolio.json');
+$portfolio = json_decode($portfolio_json ?: '[]', true) ?: [];
+$site = 'https://aventufilm.com.br';
+$esc = function ($t) { return htmlspecialchars((string) $t, ENT_QUOTES, 'UTF-8'); };
+$abs = function ($u) use ($site) { return preg_match('#^https?://#', $u) ? $u : $site . '/' . ltrim($u, '/'); };
+?>
 <!DOCTYPE html>
 <html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aventufilm | Produtora Outdoor</title>
+    <title>AventuFilm | Produtora de vídeo outdoor em Curitiba</title>
 
     <!-- SEO & Meta Tags -->
     <meta name="description"
-        content="AventuFilm: Produtora audiovisual de outdoor e sobrevivência em Curitiba. Histórias que inspiram, emocionam e conectam. Documentários de expedições e montanhismo e branded content para marcas outdoor.">
+        content="Produtora audiovisual em Curitiba especializada em outdoor: documentários, branded content e vídeos corporativos feitos na montanha, na trilha e no rio.">
     <meta name="keywords"
-        content="produtora de vídeo, produtora audiovisual, documentários, branded content, outdoor, sobrevivência, montanhismo, expedição, vídeo para marcas, Curitiba, Aventufilm">
+        content="produtora de vídeo em Curitiba, produtora audiovisual, documentário, branded content, vídeo institucional, vídeo corporativo, filme outdoor, montanhismo, expedição, filme de casamento, AventuFilm">
     <meta name="author" content="AventuFilm">
-    <meta name="robots" content="index, follow">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <link rel="canonical" href="https://aventufilm.com.br/">
 
     <!-- Ícones -->
@@ -23,19 +31,76 @@
     <!-- Open Graph / Social Media -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://aventufilm.com.br/">
-    <meta property="og:title" content="AventuFilm | Produtora Outdoor">
-    <meta property="og:description" content="Histórias que inspiram, emocionam e conectam no universo outdoor.">
+    <meta property="og:title" content="AventuFilm | Produtora de vídeo outdoor em Curitiba">
+    <meta property="og:site_name" content="AventuFilm">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:description" content="Documentários, branded content e vídeos corporativos feitos na montanha, na trilha e no rio. Histórias que inspiram, emocionam e conectam.">
     <meta property="og:image" content="https://aventufilm.com.br/assets/img/og-image.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="AventuFilm, produtora audiovisual outdoor">
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="AventuFilm | Produtora de vídeo outdoor em Curitiba">
+    <meta name="twitter:description" content="Documentários, branded content e vídeos corporativos feitos na montanha, na trilha e no rio.">
+    <meta name="twitter:image" content="https://aventufilm.com.br/assets/img/og-image.jpg">
+
 
     <!-- GEO / Local targeting Curitiba, PR -->
     <meta name="geo.region" content="BR-PR">
     <meta name="geo.placename" content="Curitiba">
     <meta name="geo.position" content="-25.4284;-49.2733">
     <meta name="ICBM" content="-25.4284, -49.2733">
+
+    <?php
+    // Dados estruturados para o Google (empresa, site e cada vídeo do portfólio)
+    $graph = [
+        [
+            '@type' => ['ProfessionalService', 'LocalBusiness'],
+            '@id' => $site . '/#empresa',
+            'name' => 'AventuFilm',
+            'alternateName' => 'Aventufilm Produtora',
+            'description' => 'Produtora audiovisual em Curitiba especializada em outdoor: documentários, branded content e vídeos corporativos.',
+            'url' => $site . '/',
+            'logo' => $site . '/assets/img/logo.png',
+            'image' => $site . '/assets/img/og-image.jpg',
+            'email' => 'contato@aventufilm.com.br',
+            'telephone' => '+55 41 3012-5541',
+            'address' => ['@type' => 'PostalAddress', 'addressLocality' => 'Curitiba', 'addressRegion' => 'PR', 'addressCountry' => 'BR'],
+            'geo' => ['@type' => 'GeoCoordinates', 'latitude' => -25.4284, 'longitude' => -49.2733],
+            'areaServed' => [['@type' => 'City', 'name' => 'Curitiba'], ['@type' => 'State', 'name' => 'Paraná'], ['@type' => 'Country', 'name' => 'Brasil']],
+            'sameAs' => ['https://www.instagram.com/aventufilm/', 'https://www.youtube.com/@aventufilm'],
+            'knowsAbout' => ['Documentários', 'Branded content', 'Vídeo corporativo', 'Produção audiovisual outdoor', 'Filmes de casamento'],
+            'founder' => ['@type' => 'Person', 'name' => 'Bruno Carvalho', 'jobTitle' => 'Diretor e filmmaker'],
+        ],
+        [
+            '@type' => 'WebSite',
+            '@id' => $site . '/#site',
+            'url' => $site . '/',
+            'name' => 'AventuFilm',
+            'inLanguage' => 'pt-BR',
+            'publisher' => ['@id' => $site . '/#empresa'],
+        ],
+    ];
+    foreach ($portfolio as $item) {
+        if (empty($item['videoUrl'])) { continue; }
+        $video = [
+            '@type' => 'VideoObject',
+            'name' => $item['title'],
+            'description' => $item['description'],
+            'thumbnailUrl' => $abs($item['thumbnail']),
+            'uploadDate' => $item['uploadDate'] ?? '2026-11-26',
+            'publisher' => ['@id' => $site . '/#empresa'],
+            'inLanguage' => 'pt-BR',
+        ];
+        if (strpos($item['videoUrl'], 'youtube.com/embed/') !== false) {
+            $video['embedUrl'] = $item['videoUrl'];
+        } else {
+            $video['contentUrl'] = $abs($item['videoUrl']);
+        }
+        $graph[] = $video;
+    }
+    echo '<script type="application/ld+json">' . json_encode(['@context' => 'https://schema.org', '@graph' => $graph], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) . "</script>\n";
+    ?>
 
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-DMDJPM29SL"></script>
@@ -57,7 +122,7 @@
     <header class="header" id="header">
         <div class="container header-container">
             <a href="#" class="logo">
-                <img src="assets/img/logo.png" alt="Aventufilm Logo">
+                <img src="assets/img/logo.png" alt="AventuFilm, produtora de vídeo outdoor em Curitiba">
             </a>
             <nav class="nav">
                 <ul class="nav-list">
@@ -111,7 +176,7 @@
                     </div>
                     <div class="about-media reveal-element delay-1">
                         <div class="about-img-wrapper">
-                            <img src="assets/img/sobre.jpg" alt="AventuFilm - bastidores" class="about-img">
+                            <img src="assets/img/sobre.jpg" alt="Equipe da AventuFilm gravando nos bastidores de uma produção outdoor" loading="lazy" class="about-img">
                         </div>
                     </div>
                 </div>
@@ -162,9 +227,22 @@
 
                 <div id="portfolio-container" class="portfolio-container">
                     <!-- Dinâmico: 1 caso featured + bloco de 2 colunas + grade de 4 colunas -->
-                    <div id="main-case" class="main-case"></div>
-                    <div id="portfolio-grid" class="portfolio-grid portfolio-grid--quad"></div>
-                    <div id="portfolio-duo" class="portfolio-grid portfolio-grid--duo"></div>
+                    <?php
+                    // Cards desenhados no servidor: o Google lê os projetos sem executar JavaScript
+                    $cards = ['featured' => '', 'grid' => '', 'duo' => ''];
+                    foreach ($portfolio as $i => $item) {
+                        $bloco = $item['block'] ?? ($i === 0 ? 'featured' : 'grid');
+                        if (!isset($cards[$bloco])) { $bloco = 'grid'; }
+                        $alt = $item['title'] . ', ' . mb_strtolower($item['category']) . ' da AventuFilm';
+                        $cards[$bloco] .= '<article class="case-card reveal-element' . ($bloco === 'featured' ? '' : ' delay-1') . '" data-case="' . $esc($item['id']) . '">'
+                            . '<div class="case-img-wrapper"><img src="' . $esc($item['thumbnail']) . '" alt="' . $esc($alt) . '" class="case-img" loading="' . ($bloco === 'featured' ? 'eager' : 'lazy') . '" onerror="this.style.display=\'none\'"></div>'
+                            . '<div class="case-info"><span class="case-category">' . $esc($item['category']) . '</span><h3 class="case-title">' . $esc($item['title']) . '</h3></div>'
+                            . '</article>';
+                    }
+                    ?>
+                    <div id="main-case" class="main-case"><?= $cards['featured'] ?></div>
+                    <div id="portfolio-grid" class="portfolio-grid portfolio-grid--quad"><?= $cards['grid'] ?></div>
+                    <div id="portfolio-duo" class="portfolio-grid portfolio-grid--duo"><?= $cards['duo'] ?></div>
                 </div>
             </div>
         </section>
@@ -195,22 +273,22 @@
 
                 <div class="team-grid">
                     <div class="team-member reveal-element">
-                        <img src="assets/img/team-bruno.jpg" alt="Bruno Carvalho" class="team-img">
+                        <img src="assets/img/team-bruno.jpg" alt="Bruno Carvalho, diretor e filmmaker da AventuFilm" loading="lazy" class="team-img">
                         <h4 class="team-name">BRUNO CARVALHO</h4>
                         <p class="team-role">DIRETOR / FILMMAKER</p>
                     </div>
                     <div class="team-member reveal-element delay-1">
-                        <img src="assets/img/team-inrie.jpg" alt="Inriê Maturano" class="team-img">
+                        <img src="assets/img/team-inrie.jpg" alt="Inriê Maturano, filmmaker da AventuFilm" loading="lazy" class="team-img">
                         <h4 class="team-name">INRIÊ MATURANO</h4>
                         <p class="team-role">FILMMAKER</p>
                     </div>
                     <div class="team-member reveal-element">
-                        <img src="assets/img/team-gabriel.png" alt="Gabriel Alpendre" class="team-img">
+                        <img src="assets/img/team-gabriel.png" alt="Gabriel Alpendre, filmmaker da AventuFilm" loading="lazy" class="team-img">
                         <h4 class="team-name">GABRIEL ALPENDRE</h4>
                         <p class="team-role">FILMMAKER</p>
                     </div>
                     <div class="team-member reveal-element delay-1">
-                        <img src="assets/img/team-brayan.jpg" alt="Brayan Santos" class="team-img">
+                        <img src="assets/img/team-brayan.jpg" alt="Brayan Santos, editor e filmmaker da AventuFilm" loading="lazy" class="team-img">
                         <h4 class="team-name">BRAYAN SANTOS</h4>
                         <p class="team-role">EDITOR / FILMMAKER</p>
                     </div>
@@ -223,7 +301,7 @@
             <div class="container">
                 <div class="contact-card reveal-element">
                     <h2 class="contact-title">CONTATO</h2>
-                    <p class="contact-desc">contato@aventufilm.com.br<br>+55 41 3012-5541</p>
+                    <p class="contact-desc">contato@aventufilm.com.br<br>+55 41 3012-5541<br>Curitiba, Paraná</p>
                     <div class="contact-actions">
                         <a href="https://wa.me/554130125541?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20AventuFilm%20e%20gostaria%20de%20pedir%20um%20or%C3%A7amento." target="_blank" rel="noopener" class="btn" data-local="contato">FALE CONOSCO</a>
                     </div>
@@ -235,12 +313,12 @@
     <footer class="footer">
         <div class="container">
             <div class="footer-bottom">
-                <img src="assets/img/logo.png" alt="Aventufilm Logo" class="footer-logo">
+                <img src="assets/img/logo.png" alt="Logo da AventuFilm" class="footer-logo" loading="lazy">
                 <div class="footer-socials">
-                    <a href="https://www.instagram.com/aventufilm/" target="_blank" aria-label="Instagram" class="social-link">
+                    <a href="https://www.instagram.com/aventufilm/" target="_blank" rel="noopener" aria-label="Instagram da AventuFilm" class="social-link">
                         <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
                     </a>
-                    <a href="https://www.youtube.com/channel/UClGp8G7fE0IXa_JgBNXc2Hw" target="_blank" aria-label="YouTube" class="social-link">
+                    <a href="https://www.youtube.com/@aventufilm" target="_blank" rel="noopener" aria-label="YouTube da AventuFilm" class="social-link">
                         <svg viewBox="0 0 24 24"><path fill="currentColor" d="M23.498 6.163a3.003 3.003 0 0 0-2.11-2.11C19.518 3.545 12 3.545 12 3.545s-7.518 0-9.388.507a3.003 3.003 0 0 0-2.11 2.11C0 8.033 0 12 0 12s0 3.967.502 5.837a3.003 3.003 0 0 0 2.11 2.11c1.87.507 9.388.507 9.388.507s7.518 0 9.388-.507a3.003 3.003 0 0 0 2.11-2.11C24 15.967 24 12 24 12s0-3.967-.502-5.837zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
                     </a>
                     <a href="https://wa.me/554130125541" target="_blank" rel="noopener" aria-label="WhatsApp" class="social-link" data-local="rodape">
@@ -273,7 +351,6 @@
     <!-- Inject Data via PHP to avoid CORS/Fetch issues and automate asset discovery -->
     <?php
     // Portfolio
-    $portfolio_json = file_get_contents('portfolio.json');
     echo "<script>const PORTFOLIO_DATA = " . ($portfolio_json ?: "[]") . ";</script>\n";
 
     // Hero Frames / Slideshow Images
@@ -292,7 +369,7 @@
     $client_logos = glob("clients_images/*.{jpg,jpeg,png,webp,svg,gif}", GLOB_BRACE);
     echo "<script>const CLIENTS_LOGOS = " . json_encode($client_logos) . ";</script>\n";
     ?>
-    <script src="main.js?v=2"></script>
+    <script src="main.js?v=3"></script>
 </body>
 
 </html>

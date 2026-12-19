@@ -127,6 +127,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (!mainCaseContainer || !gridContainer) return;
 
+        // O servidor já entrega os cards no HTML (bom para o Google): só ligamos o clique
+        const prontos = document.querySelectorAll('.case-card[data-case]');
+        if (prontos.length > 0) {
+            prontos.forEach(card => {
+                card.addEventListener('click', () => openModal(card.getAttribute('data-case')));
+            });
+            return;
+        }
+
         mainCaseContainer.innerHTML = '';
         if (duoContainer) duoContainer.innerHTML = '';
         gridContainer.innerHTML = '';
@@ -189,7 +198,7 @@ document.addEventListener('DOMContentLoaded', () => {
             data.images.forEach(imgUrl => {
                 const thumb = document.createElement('img');
                 thumb.src = imgUrl;
-                thumb.alt = `${data.title}`;
+                thumb.alt = `${data.title}, foto ${data.images.indexOf(imgUrl) + 1}`;
                 thumb.loading = 'lazy';
                 thumb.className = 'modal-thumb';
                 thumb.onerror = () => thumb.remove();
